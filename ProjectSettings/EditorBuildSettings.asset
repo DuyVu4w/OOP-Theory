@@ -4,5 +4,23 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
-  m_configObjects: {}
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Memu.unity
+    guid: d6739f2bb3bfd364db9ebafbbca30d94
+  - enabled: 1
+    path: Assets/Scenes/New Game Menu.unity
+    guid: 2ea45c5f76429524b95275cf2f5c0f14
+  - enabled: 1
+    path: Assets/Scenes/Level 1.unity
+    guid: ef31cd973a82a30418e8428e5b4935f9
+  - enabled: 1
+    path: Assets/Scenes/Level 2.unity
+    guid: 5dbe25c2ba7815541aa404b670956ba2
+  - enabled: 1
+    path: Assets/Scenes/Level 3.unity
+    guid: 54ef68f7d11c8f54b9263efb41499f1e
+  m_configObjects:
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b,
+      type: 3}
+  m_UseUCBPForAssetBundles: 0
