@@ -4,7 +4,10 @@
 TagManager:
   serializedVersion: 3
   tags:
-  - Weapon
+  - Damage
+  - Enemy Damage
+  - Character
+  - Enemy
   layers:
   - Default
   - TransparentFX
@@ -12,8 +15,8 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
+  - Character
+  - Wall
   - 
   - 
   - 

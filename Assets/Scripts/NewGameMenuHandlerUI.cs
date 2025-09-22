@@ -1,6 +1,5 @@
-using Microsoft.Unity.VisualStudio.Editor;
+using System;
 using TMPro;
-using UnityEditor.Overlays;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -11,6 +10,17 @@ public class NewGameMenuHandlerUI : MonoBehaviour
     public GameObject arrow;
     public int selectedIndex;
     private string playerName;
+
+    void Awake()
+    {
+        if (MainManager.instance == null)
+        {
+            Debug.Log("Can't find MainManager");
+            SceneManager.LoadScene(0);
+            return;
+        }
+    }
+
     void Start()
     {
         MoveArrowToCharacter(0);
@@ -25,16 +35,15 @@ public class NewGameMenuHandlerUI : MonoBehaviour
     public void SavePlayerName()
     {
         TMP_InputField nameField = GameObject.Find("Canvas/Container/Name/Input PlayerName").GetComponent<TMP_InputField>();
-        playerName = nameField.text;
+        playerName = nameField.text.Trim();
     }
 
     public void StartGame()
     {
-        Debug.Log(playerName);
-        MainManager.instance.playerName = playerName;
-        
+        MainManager.instance.playerName = String.IsNullOrEmpty(playerName) ? "UnKnown" : playerName;
+
         MainManager.instance.characterIndex = selectedIndex;
-        MainManager.instance.gameLevel = 1;
+        MainManager.instance.highestScore = 0;
 
         MainManager.instance.SaveData();
         SceneManager.LoadScene(2);

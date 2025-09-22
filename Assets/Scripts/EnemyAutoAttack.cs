@@ -1,3 +1,4 @@
+using NUnit.Framework;
 using UnityEngine;
 
 public class EnemyAutoAttack : MonoBehaviour
@@ -7,12 +8,20 @@ public class EnemyAutoAttack : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        isInAttackRange = true;
+        if (other.gameObject.CompareTag("Player"))
+        {
+            enemy.isMoving = false;
+            isInAttackRange = true;
+        }
     }
 
     void OnTriggerExit2D(Collider2D other)
     {
-        isInAttackRange = false;
+        if (other.gameObject.CompareTag("Player"))
+        {
+            enemy.isMoving = true;
+            isInAttackRange = false;
+        }
     }
 
     void FixedUpdate()

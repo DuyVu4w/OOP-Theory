@@ -4,7 +4,9 @@ public abstract class CharacterBehaviour : MonoBehaviour
 {
     protected Animator p_ani;
     protected Rigidbody2D p_rb;
-
+    public AudioClip takeDame_sfx;
+    public int hp;
+    public int damage = 1;
 
     public float moveSpeed = 5;
     public bool facingLeft = true;
@@ -28,4 +30,9 @@ public abstract class CharacterBehaviour : MonoBehaviour
     }
 
     public abstract void Move();
+
+    public void TakeDame()
+    { }
+    
+
 }

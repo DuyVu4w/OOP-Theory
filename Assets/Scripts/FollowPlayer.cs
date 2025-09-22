@@ -6,11 +6,17 @@ public class FollowPlayer : MonoBehaviour
 
     void Start()
     {
-        player = GameObject.FindGameObjectWithTag("Player");
+
+    }
+
+    public void AttachPlayer(GameObject player)
+    {
+        this.player = player;
     }
 
     void FixedUpdate()
     {
+        if (player != null)
         transform.position = new Vector3(player.transform.position.x, player.transform.position.y, transform.position.z);
     }
 }

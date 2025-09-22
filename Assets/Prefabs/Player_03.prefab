@@ -3752,10 +3752,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 650c40555a531c34498cb5288f13d28e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  takeDame_sfx: {fileID: 8300000, guid: d59bf71d74ba87e4498ee203a13c7fcf, type: 3}
+  hp: 15
+  damage: 2
+  moveSpeed: 5
+  facingLeft: 1
+  isAttacking: 0
+  isMoving: 0
+  attackColdDown: 0.2
   InputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b,
     type: 3}
-  moveSpeed: 5
-  left: 1
+  damageZone: {fileID: 8785190980130900735}
+  gameManager: {fileID: 0}
 --- !u!50 &754377531059267380
 Rigidbody2D:
   serializedVersion: 5
@@ -3768,7 +3776,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 100
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 0
@@ -3781,7 +3789,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!61 &7816754656723063509
 BoxCollider2D:
@@ -4679,7 +4687,7 @@ GameObject:
   - component: {fileID: 8785190980130900735}
   m_Layer: 20
   m_Name: Attack Collider
-  m_TagString: Untagged
+  m_TagString: Damage
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4710,7 +4718,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8047219440805166602}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}

@@ -1,7 +1,5 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using System.Linq.Expressions;
-
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -21,6 +19,14 @@ public class MenuCanvasUI : MonoBehaviour
     public void LoadGame()
     {
 
+        if (MainManager.instance.LoadData())
+        {
+            SceneManager.LoadScene(2);
+        }
+        else
+        {
+            SceneManager.LoadScene(1);
+        }
     }
 
     public void QuitGame()
@@ -28,7 +34,7 @@ public class MenuCanvasUI : MonoBehaviour
 #if UNITY_EDITOR
         EditorApplication.ExitPlaymode();
 #else
-        Application.Quit()
+        Application.Quit();
 #endif
     }
 }
